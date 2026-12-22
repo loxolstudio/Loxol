@@ -3,30 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>LOXOL — Web Development </title>
-  <meta
-    name="description"
-    content="LOXOL builds distinctive, high-impact websites, custom 3D experiences, and interactive digital flagships."
-  />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com"
-    rel="stylesheet"
-  />
+  <title>LOXOL — Interactive Web Development Studio</title>
   <style>
     :root {
-      --bg: #060708;
-      --surface: #0e1013;
-      --fg: #f4f5f7;
-      --muted: rgba(244, 245, 247, 0.58);
-      --hairline: rgba(244, 245, 247, 0.13);
-      --ease-out: cubic-bezier(0.19, 1, 0.22, 1);
+      --bg: #070708;
+      --surface: #0e0f12;
+      --fg: #f5f4f0;
+      --muted: rgba(245, 244, 240, 0.56);
+      --hairline: rgba(245, 244, 240, 0.13);
     }
 
-    *,
-    *::before,
-    *::after {
+    *, *::before, *::after {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
@@ -35,7 +22,7 @@
     html {
       background: var(--bg);
       color: var(--fg);
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       scroll-behavior: smooth;
       -webkit-font-smoothing: antialiased;
     }
@@ -63,46 +50,30 @@
     }
 
     .brand {
-      font-family: 'Space Grotesk', sans-serif;
       font-size: 15px;
-      font-weight: 500;
-      letter-spacing: 0.28em;
+      font-weight: 600;
+      letter-spacing: 0.3em;
       color: var(--fg);
       text-decoration: none;
       opacity: 0;
-      transform: translate3d(0, -6px, 0);
-      transition: opacity 0.7s var(--ease-out), transform 0.9s var(--ease-out);
+      transform: translate3d(0, -8px, 0);
       pointer-events: auto;
-    }
-
-    .brand.on {
-      opacity: 1;
-      transform: translate3d(0, 0, 0);
     }
 
     .nav {
       display: flex;
       gap: clamp(18px, 2.4vw, 34px);
       opacity: 0;
-      transition: opacity 0.9s var(--ease-out);
+      transform: translate3d(0, -8px, 0);
       pointer-events: auto;
     }
 
-    .nav.on {
-      opacity: 1;
-    }
-
     .nav a {
-      color: rgba(244, 245, 247, 0.78);
+      color: rgba(245, 244, 240, 0.78);
       text-decoration: none;
       font-size: 11px;
-      letter-spacing: 0.2em;
+      letter-spacing: 0.22em;
       text-transform: uppercase;
-      transition: color 0.25s ease;
-    }
-
-    .nav a:hover {
-      color: #ffffff;
     }
 
     .hero {
@@ -111,44 +82,16 @@
       min-height: 600px;
       width: 100%;
       overflow: hidden;
-      background:
-        radial-gradient(circle at 66% 38%, rgba(255, 255, 255, 0.085) 0%, rgba(6, 7, 8, 0) 58%),
-        var(--bg);
+      background: radial-gradient(circle at 65% 32%, rgba(214, 184, 138, 0.11) 0%, rgba(7, 7, 8, 0) 60%), var(--bg);
     }
 
-    .plate-iris {
+    #lens-canvas {
       position: absolute;
-      left: 50%;
-      top: 50%;
-      width: 150vmax;
-      height: 150vmax;
-      object-fit: cover;
-      z-index: 10;
-      mix-blend-mode: screen;
-      filter: contrast(1.1) brightness(0.96);
-      pointer-events: none;
-      will-change: transform, opacity;
-      transform: translate3d(-50%, -50%, 0) scale(1) rotate(0deg);
-    }
-
-    .plate-glass {
-      position: absolute;
-      left: 50%;
-      top: 50%;
-      width: 140vmax;
-      height: 140vmax;
-      object-fit: cover;
-      z-index: 15;
-      opacity: 0;
-      mix-blend-mode: screen;
-      filter: contrast(1.1) brightness(0.96);
-      pointer-events: none;
-      will-change: transform, opacity;
-      transform: translate3d(-56%, -48%, 0) scale(0.92);
-    }
-
-    .is-done {
-      display: none !important;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 5;
+      display: block;
     }
 
     .center-mark {
@@ -161,56 +104,42 @@
       justify-content: center;
       gap: 14px;
       pointer-events: none;
-      transition: opacity 0.65s ease, transform 0.85s var(--ease-out);
-    }
-
-    .center-mark.exit {
-      opacity: 0;
-      transform: translate3d(0, -24px, 0) scale(0.94);
+      perspective: 900px;
     }
 
     .word {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: clamp(42px, 6.2vw, 76px);
-      font-weight: 500;
-      letter-spacing: 0.24em;
-      padding-left: 0.24em;
+      display: inline-flex;
+      font-size: clamp(44px, 6.4vw, 80px);
+      font-weight: 600;
+      letter-spacing: 0.26em;
+      padding-left: 0.26em;
       color: var(--fg);
+      text-shadow: 0 12px 40px rgba(0, 0, 0, 0.75);
     }
 
     .word span {
       display: inline-block;
       opacity: 0;
-      transition: transform 0.85s var(--ease-out), opacity 0.6s ease;
+      transform: translate3d(0, 0, -180px) scale(0.55);
+      filter: blur(8px);
     }
 
-    .word .gl { transform: translate3d(28px, 0, 0); }
-    .word .gol { transform: translate3d(14px, 0, 0); }
-    .word .gx { transform: scale(0.84); }
-    .word .gor { transform: translate3d(-14px, 0, 0); }
-    .word .gr { transform: translate3d(-28px, 0, 0); }
-
-    .center-mark.s1 .gx,
-    .center-mark.s2 .gol,
-    .center-mark.s2 .gor,
-    .center-mark.s3 .gl,
-    .center-mark.s3 .gr {
-      opacity: 1;
-      transform: translate3d(0, 0, 0) scale(1);
-    }
-
-    .sub {
+    .sub-morph {
+      position: relative;
+      height: 18px;
+      display: grid;
+      place-items: center;
       font-size: 11px;
       letter-spacing: 0.36em;
       padding-left: 0.36em;
       text-transform: uppercase;
-      color: var(--muted);
-      opacity: 0;
-      transition: opacity 0.7s ease;
+      color: rgba(235, 224, 206, 0.78);
     }
 
-    .center-mark.s4 .sub {
-      opacity: 1;
+    .sub-morph span {
+      grid-area: 1 / 1;
+      opacity: 0;
+      white-space: nowrap;
     }
 
     .hero-copy {
@@ -223,19 +152,17 @@
       flex-direction: column;
       justify-content: center;
       opacity: 0;
-      transform: translate3d(0, 16px, 0);
-      transition: opacity 0.9s var(--ease-out), transform 1s var(--ease-out);
+      transform: translate3d(0, 22px, 0);
+      pointer-events: none;
     }
 
-    .hero-copy.on {
-      opacity: 1;
-      transform: translate3d(0, 0, 0);
+    .hero-copy.active {
+      pointer-events: auto;
     }
 
     .hero-copy h1 {
-      font-family: 'Space Grotesk', sans-serif;
       font-size: clamp(32px, 4.5vw, 60px);
-      font-weight: 500;
+      font-weight: 600;
       line-height: 1.05;
       letter-spacing: -0.025em;
       text-transform: uppercase;
@@ -263,16 +190,10 @@
       background: var(--fg);
       color: var(--bg);
       font-size: 11px;
-      font-weight: 500;
+      font-weight: 600;
       letter-spacing: 0.14em;
       text-transform: uppercase;
       text-decoration: none;
-      transition: transform 0.25s var(--ease-out), opacity 0.25s ease;
-    }
-
-    .cta:hover {
-      transform: translate3d(0, -1px, 0);
-      opacity: 0.9;
     }
 
     .cta-ghost {
@@ -284,11 +205,6 @@
       letter-spacing: 0.14em;
       text-transform: uppercase;
       text-decoration: none;
-      transition: border-color 0.25s ease;
-    }
-
-    .cta-ghost:hover {
-      border-color: rgba(244, 245, 247, 0.45);
     }
 
     .footer-bar {
@@ -297,34 +213,36 @@
       z-index: 30;
       display: flex;
       justify-content: space-between;
+      align-items: center;
       padding: clamp(18px, 3vw, 32px) clamp(20px, 4.5vw, 56px);
       font-size: 11px;
       letter-spacing: 0.2em;
       text-transform: uppercase;
       color: var(--muted);
+      pointer-events: none;
     }
 
     .fade-ui {
       opacity: 0;
-      transition: opacity 0.8s ease;
     }
 
-    .fade-ui.on {
-      opacity: 1;
+    .replay-btn {
+      background: rgba(14, 15, 18, 0.7);
+      border: 1px solid var(--hairline);
+      color: var(--muted);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 10px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      cursor: pointer;
+      pointer-events: auto;
+      opacity: 0;
     }
 
     .section {
       padding: clamp(84px, 11vw, 144px) clamp(20px, 4.5vw, 56px);
       border-top: 1px solid var(--hairline);
-    }
-
-    .section-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      gap: 24px;
-      flex-wrap: wrap;
-      margin-bottom: clamp(40px, 6vw, 68px);
     }
 
     .eyebrow {
@@ -336,13 +254,14 @@
     }
 
     .section h2 {
-      font-family: 'Space Grotesk', sans-serif;
       font-size: clamp(26px, 3.3vw, 44px);
-      font-weight: 400;
+      font-weight: 500;
       line-height: 1.12;
       max-width: 720px;
+      margin-bottom: 48px;
     }
-    .work-grid {
+
+    .work-grid, .split-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
       gap: 24px;
@@ -352,72 +271,35 @@
       background: var(--surface);
       border: 1px solid var(--hairline);
       padding: 28px;
+      min-height: 250px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      min-height: 280px;
-      transition: border-color 0.3s ease, transform 0.35s var(--ease-out);
     }
 
-    .work-card:hover {
-      border-color: rgba(244, 245, 247, 0.36);
-      transform: translate3d(0, -3px, 0);
-    }
-
-    .work-meta {
-      display: flex;
-      justify-content: space-between;
+    .work-meta, .partner-role {
       font-size: 11px;
       letter-spacing: 0.18em;
       text-transform: uppercase;
       color: var(--muted);
     }
 
-    .work-card h3 {
-      margin-top: 36px;
-      font-family: 'Space Grotesk', sans-serif;
+    .work-card h3, .partner-card h3 {
+      margin-top: 16px;
       font-size: 22px;
       font-weight: 500;
     }
 
-    .work-card p {
+    .work-card p, .partner-card p {
       margin-top: 10px;
       font-size: 14px;
       line-height: 1.6;
       color: var(--muted);
     }
 
-    .split-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-      gap: 32px;
-    }
-
     .partner-card {
       border-top: 1px solid var(--hairline);
       padding-top: 24px;
-    }
-
-    .partner-role {
-      font-size: 11px;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: var(--muted);
-    }
-
-    .partner-card h3 {
-      margin-top: 10px;
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 24px;
-      font-weight: 500;
-    }
-
-    .partner-card p {
-      margin-top: 12px;
-      font-size: 15px;
-      line-height: 1.65;
-      color: var(--muted);
-      max-width: 480px;
     }
 
     .contact-box {
@@ -429,19 +311,6 @@
       background: var(--surface);
       border: 1px solid var(--hairline);
       padding: clamp(28px, 4.5vw, 52px);
-    }
-
-    .contact-box p {
-      margin-top: 12px;
-      color: var(--muted);
-      max-width: 520px;
-      line-height: 1.6;
-    }
-
-    .contact-actions {
-      display: flex;
-      gap: 14px;
-      flex-wrap: wrap;
     }
 
     .site-end {
@@ -468,14 +337,16 @@
 
   <main>
     <section class="hero" id="hero">
-      <img src="assets/camera_lens.jpg" alt="" class="plate-iris" id="iris" />
-      <img src="assets/lightning.jpg" alt="" class="plate-glass" id="glass" />
+      <canvas id="lens-canvas"></canvas>
 
       <div class="center-mark" id="mark">
         <div class="word" aria-label="LOXOL">
           <span class="gl">L</span><span class="gol">O</span><span class="gx">X</span><span class="gor">O</span><span class="gr">L</span>
         </div>
-        <div class="sub">Web Development</div>
+        <div class="sub-morph">
+          <span id="sub1">01 // OPTICAL ARCHITECTURE</span>
+          <span id="sub2">WEB DEVELOPMENT</span>
+        </div>
       </div>
 
       <div class="hero-copy" id="copy">
@@ -491,69 +362,48 @@
 
       <div class="footer-bar">
         <span class="fade-ui" id="idx">INDEX / 01</span>
-        <span class="fade-ui" id="scrollCue">Scroll to explore</span>
+        <span class="fade-ui" id="scrollCue">Scroll to explore ↓</span>
+        <button type="button" class="replay-btn" id="replayBtn">Replay</button>
       </div>
     </section>
 
     <section class="section" id="work">
-      <div class="section-head">
-        <div>
-          <div class="eyebrow">01 / Selected Work</div>
-          <h2>Flagship digital experiences designed to win attention and convert.</h2>
-        </div>
-      </div>
-
+      <div class="eyebrow">01 / Selected Work</div>
+      <h2>Flagship digital experiences designed to win attention and convert.</h2>
       <div class="work-grid">
         <article class="work-card">
-          <div class="work-meta">
-            <span>01 / Hospitality</span>
-            <span>3D &amp; Booking</span>
-          </div>
+          <div class="work-meta">01 / Hospitality — 3D &amp; Booking</div>
           <div>
             <h3>Architectural Dining Flagship</h3>
             <p>Interactive room preview, mobile-first table booking flow, and editorial menu presentation built for higher direct reservations.</p>
           </div>
         </article>
-
         <article class="work-card">
-          <div class="work-meta">
-            <span>02 / Real Estate</span>
-            <span>Interactive Showcase</span>
-          </div>
+          <div class="work-meta">02 / Real Estate — Interactive</div>
           <div>
             <h3>Private Residences Portal</h3>
-            <p>Smooth scroll-driven floorplan exploration and instant WhatsApp inquiry routing tailored for high-value property buyers.</p>
+            <p>Smooth scroll-driven floorplan exploration and instant inquiry routing tailored for high-value property buyers.</p>
           </div>
         </article>
-
         <article class="work-card">
-          <div class="work-meta">
-            <span>03 / Commercial</span>
-            <span>Brand &amp; Motion</span>
-          </div>
+          <div class="work-meta">03 / Commercial — Brand &amp; Motion</div>
           <div>
             <h3>Modern Clinic &amp; Studio Identity</h3>
-            <p>Fast-loading mobile experience replacing outdated templates with clear service storytelling and one-tap appointment scheduling.</p>
+            <p>Fast-loading mobile experience replacing outdated templates with clear service storytelling and one-tap scheduling.</p>
           </div>
         </article>
       </div>
     </section>
 
     <section class="section" id="about">
-      <div class="section-head">
-        <div>
-          <div class="eyebrow">02 / The Studio</div>
-          <h2>Directed craft meets clear business execution.</h2>
-        </div>
-      </div>
-
+      <div class="eyebrow">02 / The Studio</div>
+      <h2>Directed craft meets clear business execution.</h2>
       <div class="split-grid">
         <div class="partner-card">
           <div class="partner-role">Partner 01 — Creative &amp; Technical Direction</div>
           <h3>Visual Worlds, 3D &amp; Engineering</h3>
           <p>Leads visual direction, custom 3D scenes, motion choreography, and front-end execution—turning ambitious concepts into fast, responsive websites.</p>
         </div>
-
         <div class="partner-card">
           <div class="partner-role">Partner 02 — Strategy &amp; Client Partnerships</div>
           <h3>Discovery, Communication &amp; Growth</h3>
@@ -566,13 +416,10 @@
       <div class="contact-box">
         <div>
           <div class="eyebrow">03 / Start a Project</div>
-          <h2>Ready to upgrade your online presence?</h2>
-          <p>Reach out directly on WhatsApp or by email with your business name and goals. We reply the same day with clear next steps.</p>
+          <h2 style="margin-bottom:12px;">Ready to upgrade your online presence?</h2>
+          <p style="color:var(--muted);max-width:520px;line-height:1.6;">Reach out directly with your business name and goals. We reply the same day with clear next steps.</p>
         </div>
-        <div class="contact-actions">
-          <a href="https://wa.me." class="cta" target="_blank" rel="noopener">WhatsApp Us</a>
-          <a href="mailto:hello@loxol.studio" class="cta-ghost">Email Studio</a>
-        </div>
+        <a href="mailto:hello@loxol.studio" class="cta">Email Studio</a>
       </div>
     </section>
   </main>
@@ -582,81 +429,220 @@
     <span>WEB DEVELOPMENT &amp; 3D EXPERIENCES</span>
   </footer>
 
+  <script src="https://unpkg.com"></script>
+  <script src="https://unpkg.com"></script>
   <script>
-    const iris = document.getElementById('iris');
-    const glass = document.getElementById('glass');
-    const mark = document.getElementById('mark');
-    const brand = document.getElementById('brand');
-    const nav = document.getElementById('nav');
-    const copy = document.getElementById('copy');
-    const idx = document.getElementById('idx');
-    const scrollCue = document.getElementById('scrollCue');
+    const canvas = document.getElementById('lens-canvas');
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.25;
 
-    const easeInOut = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
-    const easeOut = (t) => 1 - Math.pow(1 - t, 4);
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(38, window.innerWidth / window.innerHeight, 0.1, 100);
+    camera.position.set(0, 0, 7.2);
 
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      document.body.classList.remove('locked');
-      iris.classList.add('is-done');
-      glass.classList.add('is-done');
-      mark.classList.add('is-done');
-      brand.classList.add('on');
-      nav.classList.add('on');
-      copy.classList.add('on');
-      idx.classList.add('on');
-      scrollCue.classList.add('on');
-    } else {
-      const start = performance.now();
+    /* Procedural brushed titanium & studio reflection environment */
+    const pmrem = new THREE.PMREMGenerator(renderer);
+    const envScene = new THREE.Scene();
+    const stripGeo = new THREE.PlaneGeometry(18, 4);
+    const warmStrip = new THREE.Mesh(stripGeo, new THREE.MeshBasicMaterial({ color: 0xffe4bc, side: THREE.DoubleSide }));
+    warmStrip.position.set(5, 4, 4);
+    warmStrip.lookAt(0, 0, 0);
+    const coolStrip = new THREE.Mesh(stripGeo, new THREE.MeshBasicMaterial({ color: 0x9fb2cc, side: THREE.DoubleSide }));
+    coolStrip.position.set(-6, -3, 3);
+    coolStrip.lookAt(0, 0, 0);
+    envScene.add(warmStrip, coolStrip);
+    scene.environment = pmrem.fromScene(envScene).texture;
 
-      function tick(now) {
-        const s = (now - start) / 1000;
-        const p = Math.min(s / 7.8, 1);
-        const scale = 1 + easeInOut(p) * 2.35;
-        const rot = easeOut(Math.min(s / 8.2, 1)) * 52;
-        const alpha = s < 6.2 ? 1 : Math.max(0, 1 - (s - 6.2) / 1.5);
+    const keyLight = new THREE.DirectionalLight(0xffe1b5, 3.2);
+    keyLight.position.set(4.5, 4.2, 5.5);
+    const rimLight = new THREE.DirectionalLight(0x9cb3d1, 1.6);
+    rimLight.position.set(-5, -3, 4);
+    const coreGlow = new THREE.PointLight(0xffcf8c, 2.2, 12);
+    coreGlow.position.set(0.4, 0.3, -1.2);
+    scene.add(keyLight, rimLight, coreGlow);
 
-        iris.style.transform = `translate3d(-50%, -50%, 0) scale(${scale.toFixed(4)}) rotate(${rot.toFixed(2)}deg)`;
-        iris.style.opacity = alpha.toFixed(3);
+    const lensGroup = new THREE.Group();
+    lensGroup.rotation.set(0.14, -0.18, 0);
+    scene.add(lensGroup);
 
-        if (s >= 1.7 && s <= 3.7) {
-          const gp = (s - 1.7) / 2.0;
-          const x = -56 + gp * 12;
-          const gs = 0.92 + gp * 0.34;
-          glass.style.opacity = (Math.sin(gp * Math.PI) * 0.92).toFixed(3);
-          glass.style.transform = `translate3d(${x.toFixed(2)}%, -48%, 0) scale(${gs.toFixed(3)})`;
-        } else {
-          glass.style.opacity = '0';
-        }
+    /* Materials: machined dark titanium, warm bronze inner ring, curved optical glass */
+    const barrelMat = new THREE.MeshStandardMaterial({
+      color: 0x17181b,
+      metalness: 0.92,
+      roughness: 0.28
+    });
+    const bladeMat = new THREE.MeshStandardMaterial({
+      color: 0x222428,
+      metalness: 0.88,
+      roughness: 0.34,
+      side: THREE.DoubleSide
+    });
+    const bronzeMat = new THREE.MeshStandardMaterial({
+      color: 0x8f6b43,
+      metalness: 0.95,
+      roughness: 0.22
+    });
+    const glassMat = new THREE.MeshPhysicalMaterial({
+      color: 0xfff5e6,
+      metalness: 0.05,
+      roughness: 0.06,
+      transparent: true,
+      opacity: 0.26,
+      reflectivity: 1.0,
+      clearcoat: 1.0,
+      clearcoatRoughness: 0.05
+    });
 
-        if (s < 8.1) {
-          requestAnimationFrame(tick);
-        } else {
-          iris.classList.add('is-done');
-          glass.classList.add('is-done');
-        }
-      }
+    /* Outer machined lens barrel rings */
+    const outerRing = new THREE.Mesh(new THREE.TorusGeometry(2.55, 0.24, 24, 96), barrelMat);
+    const midRing = new THREE.Mesh(new THREE.TorusGeometry(2.18, 0.12, 20, 96), barrelMat);
+    midRing.position.z = 0.14;
+    const innerBronze = new THREE.Mesh(new THREE.TorusGeometry(1.78, 0.045, 16, 96), bronzeMat);
+    innerBronze.position.z = 0.22;
+    lensGroup.add(outerRing, midRing, innerBronze);
 
-      requestAnimationFrame(tick);
+    /* Curved optical glass element inside the barrel */
+    const glassDome = new THREE.Mesh(new THREE.SphereGeometry(1.85, 48, 32, 0, Math.PI * 2, 0, 0.55), glassMat);
+    glassDome.rotation.x = Math.PI / 2;
+    glassDome.position.z = -0.35;
+    lensGroup.add(glassDome);
 
-      setTimeout(() => {
-        nav.classList.add('on');
-        idx.classList.add('on');
-      }, 2000);
-      setTimeout(() => mark.classList.add('s1'), 3400);
-      setTimeout(() => mark.classList.add('s2'), 3800);
-      setTimeout(() => mark.classList.add('s3'), 4200);
-      setTimeout(() => mark.classList.add('s4'), 4700);
-      setTimeout(() => {
-        mark.classList.add('exit');
-        brand.classList.add('on');
-      }, 6650);
-      setTimeout(() => { mark.classList.add('is-done');
-        copy.classList.add('on');
-        scrollCue.classList.add('on');
-        document.body.classList.remove('locked');
-      }, 7300);
+    /* 9 mechanical beveled iris blades that physically pivot open */
+    const bladeCount = 9;
+    const bladePivots = [];
+    const bladeShape = new THREE.Shape();
+    bladeShape.moveTo(0, 0);
+    bladeShape.lineTo(1.75, -0.32);
+    bladeShape.lineTo(1.88, 0.88);
+    bladeShape.lineTo(0.22, 0.92);
+    bladeShape.closePath();
+
+    const bladeGeo = new THREE.ExtrudeGeometry(bladeShape, {
+      depth: 0.025,
+      bevelEnabled: true,
+      bevelThickness: 0.008,
+      bevelSize: 0.008,
+      bevelSegments: 2
+    });
+
+    for (let i = 0; i < bladeCount; i++) {
+      const holder = new THREE.Group();
+      const angle = (i / bladeCount) * Math.PI * 2;
+      holder.rotation.z = angle;
+
+      const pivot = new THREE.Group();
+      pivot.position.set(1.58, 0, i * 0.006);
+
+      const mesh = new THREE.Mesh(bladeGeo, bladeMat);
+      mesh.position.set(-1.55, -0.15, 0);
+      pivot.add(mesh);
+      holder.add(pivot);
+      lensGroup.add(holder);
+      bladePivots.push(pivot);
     }
+
+    /* Warm floating dust motes in 3D space */
+    const dustCount = 90;
+    const dustPositions = new Float32Array(dustCount * 3);
+    for (let i = 0; i < dustCount; i++) {
+      dustPositions[i * 3] = (Math.random() - 0.5) * 9;
+      dustPositions[i * 3 + 1] = (Math.random() - 0.5) * 6;
+      dustPositions[i * 3 + 2] = (Math.random() - 0.5) * 5;
+    }
+    const dustGeo = new THREE.BufferGeometry();
+    dustGeo.setAttribute('position', new THREE.BufferAttribute(dustPositions, 3));
+    const dustMat = new THREE.PointsMaterial({
+      color: 0xf7dfc0,
+      size: 0.028,
+      transparent: true,
+      opacity: 0.55
+    });
+    const dustPoints = new THREE.Points(dustGeo, dustMat);
+    scene.add(dustPoints);
+
+    /* Master GSAP Choreography */
+    let tl;
+    function buildTimeline() {
+      if (tl) tl.kill();
+      window.scrollTo(0, 0);
+      document.body.classList.add('locked');
+
+      const state = { irisOpen: 0.08 };
+      const updateBlades = () => {
+        for (const p of bladePivots) {
+          p.rotation.z = -state.irisOpen * 1.08;
+        }
+      };
+      updateBlades();
+
+      gsap.set('#brand, #nav', { opacity: 0, y: -8 });
+      gsap.set('#idx, #scrollCue, #replayBtn', { opacity: 0 });
+      gsap.set('#copy', { opacity: 0, y: 22 });
+      document.getElementById('copy').classList.remove('active');
+      gsap.set('.word span', { opacity: 0, z: -180, scale: 0.55, filter: 'blur(8px)' });
+      gsap.set('#sub1, #sub2', { opacity: 0, y: 8 });
+      gsap.set(camera.position, { x: 0, y: 0, z: 7.2 });
+      gsap.set(lensGroup.rotation, { x: 0.14, y: -0.18, z: 0 });
+      gsap.set(lensGroup.scale, { x: 1, y: 1, z: 1 });
+      glassMat.opacity = 0.28;
+
+      tl = gsap.timeline({
+        onComplete: () => {
+          document.body.classList.remove('locked');
+          document.getElementById('copy').classList.add('active');
+        }
+      });
+
+      /* 00s - 02.4s: Macro camera dive + glass refraction sweep */
+      tl.to(camera.position, { z: 4.55, duration: 2.6, ease: 'power3.inOut' }, 0)
+        .to(lensGroup.rotation, { x: 0.02, y: 0.04, z: 0.42, duration: 2.8, ease: 'power2.inOut' }, 0)
+        .to(glassMat, { opacity: 0.52, duration: 0.9, yoyo: true, repeat: 1, ease: 'sine.inOut' }, 1.3)
+        .to('#nav, #idx', { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out' }, 2.0);
+
+      /* 02.6s - 05.4s: Mechanical iris blades physically retract open, hollowing center */
+      tl.to(state, { irisOpen: 1, duration: 2.3, ease: 'power3.inOut', onUpdate: updateBlades }, 2.6)
+        .to(lensGroup.rotation, { z: 0.85, duration: 2.4, ease: 'power2.out' }, 2.6)
+        .to(glassMat, { opacity: 0.04, duration: 1.4 }, 2.9);
+
+      /* 04.2s - 06.8s: LOXOL emerges from inside the hollow dark aperture */
+      tl.to('.gx', { opacity: 1, z: 0, scale: 1, filter: 'blur(0px)', duration: 0.85, ease: 'power4.out' }, 4.2)
+        .to('.gol, .gor', { opacity: 1, z: 0, scale: 1, filter: 'blur(0px)', duration: 0.85, ease: 'power4.out' }, 4.42)
+        .to('.gl, .gr', { opacity: 1, z: 0, scale: 1, filter: 'blur(0px)', duration: 0.85, ease: 'power4.out' }, 4.64);
+
+      /* Descriptor morphs from technical optical readout into WEB DEVELOPMENT */
+      tl.to('#sub1', { opacity: 1, y: 0, duration: 0.5, ease: 'power2.out' }, 5.0)
+        .to('#sub1', { opacity: 0, y: -8, filter: 'blur(4px)', duration: 0.45, ease: 'power2.in' }, 5.95)
+        .to('#sub2', { opacity: 1, y: 0, duration: 0.65, ease: 'power3.out' }, 6.25);
+
+      /* 07.4s - 09.2s: Camera flies through the open iris into the calm live landing */
+      tl.to(camera.position, { z: 1.35, duration: 1.6, ease: 'power3.inOut' }, 7.4)
+        .to('.word span', { opacity: 0, y: -26, scale: 0.9, duration: 0.65, stagger: 0.03, ease: 'power2.in' }, 7.4)
+        .to('#sub2', { opacity: 0, duration: 0.5 }, 7.4)
+        .to('#brand', { opacity: 1, y: 0, duration: 0.7, ease: 'power3.out' }, 7.95)
+        .to('#copy', { opacity: 1, y: 0, duration: 0.9, ease: 'power3.out' }, 8.2)
+        .to('#scrollCue, #replayBtn', { opacity: 1, duration: 0.7 }, 8.5);
+    }
+
+    document.getElementById('replayBtn').addEventListener('click', buildTimeline);
+
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+
+    function animate() {
+      dustPoints.rotation.y += 0.0006;
+      dustPoints.position.y = Math.sin(performance.now() * 0.0004) * 0.12;
+      renderer.render(scene, camera);
+      requestAnimationFrame(animate);
+    }
+
+    animate();
+    buildTimeline();
   </script>
 </body>
 </html>
-       
