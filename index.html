@@ -428,9 +428,10 @@
     <span>LOXOL STUDIO</span>
     <span>WEB DEVELOPMENT &amp; 3D EXPERIENCES</span>
   </footer>
-
-  <script src="https://unpkg.com"></script>
-  <script src="https://unpkg.com"></script>
+<script src="https://unpkg.com/three@0.160.0/build/three.min.js"></script>
+  <script>
+    document.write('<scr' + 'ipt src="https://unpkg.com/' + 'gsap@3.12.5/dist/gsap.min.js"><\/scr' + 'ipt>');
+  </script>
   <script>
     const canvas = document.getElementById('lens-canvas');
     const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
