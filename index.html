@@ -6,11 +6,11 @@
   <title>LOXOL — Interactive Web Development Studio</title>
   <style>
     :root {
-      --bg: #070708;
-      --surface: #0e0f12;
-      --fg: #f5f4f0;
-      --muted: rgba(245, 244, 240, 0.56);
-      --hairline: rgba(245, 244, 240, 0.13);
+      --bg: #070605;
+      --surface: #110f0d;
+      --fg: #f6f3ed;
+      --muted: rgba(246, 243, 237, 0.58);
+      --hairline: rgba(246, 243, 237, 0.14);
     }
 
     *, *::before, *::after {
@@ -45,19 +45,17 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: clamp(20px, 3vw, 34px) clamp(20px, 4.5vw, 56px);
+      padding: clamp(22px, 3vw, 36px) clamp(22px, 4.5vw, 56px);
       pointer-events: none;
     }
 
-    .brand {
-      font-size: 15px;
+    /* Target slot where the center LOXOL physically docks */
+    .brand-slot {
+      font-size: 16px;
       font-weight: 600;
-      letter-spacing: 0.3em;
-      color: var(--fg);
-      text-decoration: none;
-      opacity: 0;
-      transform: translate3d(0, -8px, 0);
-      pointer-events: auto;
+      letter-spacing: 0.28em;
+      color: transparent;
+      user-select: none;
     }
 
     .nav {
@@ -69,11 +67,16 @@
     }
 
     .nav a {
-      color: rgba(245, 244, 240, 0.78);
+      color: rgba(246, 243, 237, 0.8);
       text-decoration: none;
       font-size: 11px;
       letter-spacing: 0.22em;
       text-transform: uppercase;
+      transition: color 0.25s ease;
+    }
+
+    .nav a:hover {
+      color: #ffffff;
     }
 
     .hero {
@@ -82,77 +85,71 @@
       min-height: 600px;
       width: 100%;
       overflow: hidden;
-      background: radial-gradient(circle at 65% 32%, rgba(214, 184, 138, 0.11) 0%, rgba(7, 7, 8, 0) 60%), var(--bg);
+      background: var(--bg);
     }
 
-    #lens-canvas {
+    #cinema-shader {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
-      z-index: 5;
       display: block;
+      z-index: 1;
     }
 
-    .center-mark {
-      position: absolute;
-      inset: 0;
-      z-index: 25;
+    /* Living LOXOL wordmark that starts dead-center and glides into top-left header */
+    .hero-wordmark {
+      position: fixed;
+      left: 50%;
+      top: 50%;
+      z-index: 45;
+      transform: translate(-50%, -50%);
+      transform-origin: left top;
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
-      gap: 14px;
-      pointer-events: none;
-      perspective: 900px;
+      text-decoration: none;
+      color: var(--fg);
+      will-change: transform, left, top;
     }
 
-    .word {
+    .word-letters {
       display: inline-flex;
-      font-size: clamp(44px, 6.4vw, 80px);
+      font-size: clamp(44px, 6.6vw, 84px);
       font-weight: 600;
       letter-spacing: 0.26em;
       padding-left: 0.26em;
-      color: var(--fg);
-      text-shadow: 0 12px 40px rgba(0, 0, 0, 0.75);
+      line-height: 1;
+      text-shadow: 0 14px 44px rgba(0, 0, 0, 0.9);
     }
 
-    .word span {
+    .word-letters span {
       display: inline-block;
       opacity: 0;
-      transform: translate3d(0, 0, -180px) scale(0.55);
-      filter: blur(8px);
+      transform: scale(0.58);
     }
 
-    .sub-morph {
-      position: relative;
-      height: 18px;
-      display: grid;
-      place-items: center;
+    .word-sub {
+      margin-top: 14px;
       font-size: 11px;
-      letter-spacing: 0.36em;
-      padding-left: 0.36em;
+      letter-spacing: 0.38em;
+      padding-left: 0.38em;
       text-transform: uppercase;
-      color: rgba(235, 224, 206, 0.78);
-    }
-
-    .sub-morph span {
-      grid-area: 1 / 1;
+      color: rgba(235, 214, 184, 0.82);
       opacity: 0;
-      white-space: nowrap;
+      transform: translate3d(0, 8px, 0);
     }
-
     .hero-copy {
       position: relative;
       z-index: 20;
       height: 100%;
-      max-width: 760px;
-      padding: 0 clamp(20px, 4.5vw, 56px);
+      max-width: 780px;
+      padding: 0 clamp(22px, 4.5vw, 56px);
       display: flex;
       flex-direction: column;
       justify-content: center;
       opacity: 0;
-      transform: translate3d(0, 22px, 0);
+      transform: translate3d(0, 24px, 0);
       pointer-events: none;
     }
 
@@ -161,9 +158,9 @@
     }
 
     .hero-copy h1 {
-      font-size: clamp(32px, 4.5vw, 60px);
+      font-size: clamp(32px, 4.6vw, 62px);
       font-weight: 600;
-      line-height: 1.05;
+      line-height: 1.04;
       letter-spacing: -0.025em;
       text-transform: uppercase;
     }
@@ -214,7 +211,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: clamp(18px, 3vw, 32px) clamp(20px, 4.5vw, 56px);
+      padding: clamp(18px, 3vw, 32px) clamp(22px, 4.5vw, 56px);
       font-size: 11px;
       letter-spacing: 0.2em;
       text-transform: uppercase;
@@ -222,12 +219,10 @@
       pointer-events: none;
     }
 
-    .fade-ui {
-      opacity: 0;
-    }
+    .fade-ui { opacity: 0; }
 
     .replay-btn {
-      background: rgba(14, 15, 18, 0.7);
+      background: rgba(17, 15, 13, 0.78);
       border: 1px solid var(--hairline);
       color: var(--muted);
       border-radius: 999px;
@@ -241,8 +236,11 @@
     }
 
     .section {
-      padding: clamp(84px, 11vw, 144px) clamp(20px, 4.5vw, 56px);
+      padding: clamp(84px, 11vw, 144px) clamp(22px, 4.5vw, 56px);
       border-top: 1px solid var(--hairline);
+      background: var(--bg);
+      position: relative;
+      z-index: 10;
     }
 
     .eyebrow {
@@ -314,7 +312,7 @@
     }
 
     .site-end {
-      padding: 28px clamp(20px, 4.5vw, 56px);
+      padding: 28px clamp(22px, 4.5vw, 56px);
       border-top: 1px solid var(--hairline);
       display: flex;
       justify-content: space-between;
@@ -322,12 +320,15 @@
       letter-spacing: 0.18em;
       text-transform: uppercase;
       color: var(--muted);
+      background: var(--bg);
+      position: relative;
+      z-index: 10;
     }
   </style>
 </head>
 <body class="locked">
   <header class="header">
-    <a href="#hero" class="brand" id="brand">LOXOL</a>
+    <span class="brand-slot" id="brandSlot" aria-hidden="true">LOXOL</span>
     <nav class="nav" id="nav" aria-label="Primary">
       <a href="#work">Work</a>
       <a href="#about">Partners</a>
@@ -335,19 +336,16 @@
     </nav>
   </header>
 
+  <a href="#hero" class="hero-wordmark" id="heroWordmark" aria-label="LOXOL">
+    <span class="word-letters">
+      <span class="gl">L</span><span class="gol">O</span><span class="gx">X</span><span class="gor">O</span><span class="gr">L</span>
+    </span>
+    <span class="word-sub" id="wordSub">Web Development</span>
+  </a>
+
   <main>
     <section class="hero" id="hero">
-      <canvas id="lens-canvas"></canvas>
-
-      <div class="center-mark" id="mark">
-        <div class="word" aria-label="LOXOL">
-          <span class="gl">L</span><span class="gol">O</span><span class="gx">X</span><span class="gor">O</span><span class="gr">L</span>
-        </div>
-        <div class="sub-morph">
-          <span id="sub1">01 // OPTICAL ARCHITECTURE</span>
-          <span id="sub2">WEB DEVELOPMENT</span>
-        </div>
-      </div>
+      <canvas id="cinema-shader"></canvas>
 
       <div class="hero-copy" id="copy">
         <h1>We build distinctive, high-impact web experiences.</h1>
@@ -428,222 +426,284 @@
     <span>LOXOL STUDIO</span>
     <span>WEB DEVELOPMENT &amp; 3D EXPERIENCES</span>
   </footer>
-<script src="https://unpkg.com/three@0.160.0/build/three.min.js"></script>
+
   <script>
-    document.write('<scr' + 'ipt src="https://unpkg.com/' + 'gsap@3.12.5/dist/gsap.min.js"><\/scr' + 'ipt>');
+    document.write('<scr' + 'ipt src="https://unpkg.com' + 'gsap@3.12.5/dist/gsap.min.js"><\/scr' + 'ipt>');
   </script>
   <script>
-    const canvas = document.getElementById('lens-canvas');
-    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-    renderer.setSize(window.innerWidth, window.innerHeight);
-    renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.25;
+    const canvas = document.getElementById('cinema-shader');
+    const gl = canvas.getContext('webgl', { antialias: false, alpha: false, powerPreference: 'high-performance' });
 
-    const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(38, window.innerWidth / window.innerHeight, 0.1, 100);
-    camera.position.set(0, 0, 7.2);
+    const vsSource = `
+      attribute vec2 aPos;
+      void main() {
+        gl_Position = vec4(aPos, 0.0, 1.0);
+      }
+    `;
 
-    /* Procedural brushed titanium & studio reflection environment */
-    const pmrem = new THREE.PMREMGenerator(renderer);
-    const envScene = new THREE.Scene();
-    const stripGeo = new THREE.PlaneGeometry(18, 4);
-    const warmStrip = new THREE.Mesh(stripGeo, new THREE.MeshBasicMaterial({ color: 0xffe4bc, side: THREE.DoubleSide }));
-    warmStrip.position.set(5, 4, 4);
-    warmStrip.lookAt(0, 0, 0);
-    const coolStrip = new THREE.Mesh(stripGeo, new THREE.MeshBasicMaterial({ color: 0x9fb2cc, side: THREE.DoubleSide }));
-    coolStrip.position.set(-6, -3, 3);
-    coolStrip.lookAt(0, 0, 0);
-    envScene.add(warmStrip, coolStrip);
-    scene.environment = pmrem.fromScene(envScene).texture;
+    /* Photoreal optical lens barrel, 9 overlapping brushed-titanium iris blades,
+       copper inner ring, curved glass refraction flare, and living volumetric studio rays */
+    const fsSource = `
+      precision highp float;
+      uniform vec2 uRes;
+      uniform float uTime;
+      uniform float uOpen;       /* 0.0 = tight iris, 1.0 = wide open hollow void */
+      uniform float uZoom;       /* camera push through the lens */
+      uniform float uFlare;      /* glass refraction streak intensity */
+      uniform float uSettle;     /* 0.0 = lens scene, 1.0 = living warm studio room */
 
-    const keyLight = new THREE.DirectionalLight(0xffe1b5, 3.2);
-    keyLight.position.set(4.5, 4.2, 5.5);
-    const rimLight = new THREE.DirectionalLight(0x9cb3d1, 1.6);
-    rimLight.position.set(-5, -3, 4);
-    const coreGlow = new THREE.PointLight(0xffcf8c, 2.2, 12);
-    coreGlow.position.set(0.4, 0.3, -1.2);
-    scene.add(keyLight, rimLight, coreGlow);
+      #define PI 3.14159265359
 
-    const lensGroup = new THREE.Group();
-    lensGroup.rotation.set(0.14, -0.18, 0);
-    scene.add(lensGroup);
+      float hash(vec2 p) {
+        return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453123);
+      }
 
-    /* Materials: machined dark titanium, warm bronze inner ring, curved optical glass */
-    const barrelMat = new THREE.MeshStandardMaterial({
-      color: 0x17181b,
-      metalness: 0.92,
-      roughness: 0.28
-    });
-    const bladeMat = new THREE.MeshStandardMaterial({
-      color: 0x222428,
-      metalness: 0.88,
-      roughness: 0.34,
-      side: THREE.DoubleSide
-    });
-    const bronzeMat = new THREE.MeshStandardMaterial({
-      color: 0x8f6b43,
-      metalness: 0.95,
-      roughness: 0.22
-    });
-    const glassMat = new THREE.MeshPhysicalMaterial({
-      color: 0xfff5e6,
-      metalness: 0.05,
-      roughness: 0.06,
-      transparent: true,
-      opacity: 0.26,
-      reflectivity: 1.0,
-      clearcoat: 1.0,
-      clearcoatRoughness: 0.05
-    });
+      float noise(vec2 p) {
+        vec2 i = floor(p);
+        vec2 f = fract(p);
+        f = f * f * (3.0 - 2.0 * f);
+        return mix(
+          mix(hash(i), hash(i + vec2(1.0, 0.0)), f.x),
+          mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), f.x),
+          f.y
+        );
+      }
 
-    /* Outer machined lens barrel rings */
-    const outerRing = new THREE.Mesh(new THREE.TorusGeometry(2.55, 0.24, 24, 96), barrelMat);
-    const midRing = new THREE.Mesh(new THREE.TorusGeometry(2.18, 0.12, 20, 96), barrelMat);
-    midRing.position.z = 0.14;
-    const innerBronze = new THREE.Mesh(new THREE.TorusGeometry(1.78, 0.045, 16, 96), bronzeMat);
-    innerBronze.position.z = 0.22;
-    lensGroup.add(outerRing, midRing, innerBronze);
+      /* Brushed anisotropic metal micro-grain */
+      float brushedGrain(vec2 uv, float angle) {
+        float c = cos(angle), s = sin(angle);
+        vec2 r = mat2(c, -s, s, c) * uv;
+        return noise(vec2(r.x * 180.0, r.y * 14.0)) * 0.6 + noise(vec2(r.x * 420.0, r.y * 28.0)) * 0.4;
+      }
 
-    /* Curved optical glass element inside the barrel */
-    const glassDome = new THREE.Mesh(new THREE.SphereGeometry(1.85, 48, 32, 0, Math.PI * 2, 0, 0.55), glassMat);
-    glassDome.rotation.x = Math.PI / 2;
-    glassDome.position.z = -0.35;
-    lensGroup.add(glassDome);
+      void main() {
+        vec2 uv = (gl_FragCoord.xy - 0.5 * uRes.xy) / min(uRes.x, uRes.y);
+        float r = length(uv);
+        float a = atan(uv.y, uv.x);
 
-    /* 9 mechanical beveled iris blades that physically pivot open */
-    const bladeCount = 9;
-    const bladePivots = [];
-    const bladeShape = new THREE.Shape();
-    bladeShape.moveTo(0, 0);
-    bladeShape.lineTo(1.75, -0.32);
-    bladeShape.lineTo(1.88, 0.88);
-    bladeShape.lineTo(0.22, 0.92);
-    bladeShape.closePath();
+        /* Subtle camera tilt perspective */
+        vec2 p = uv / uZoom;
+        p.x *= 1.0 + p.y * 0.06;
+        float pr = length(p);
+        float pa = atan(p.y, p.x);
 
-    const bladeGeo = new THREE.ExtrudeGeometry(bladeShape, {
-      depth: 0.025,
-      bevelEnabled: true,
-      bevelThickness: 0.008,
-      bevelSize: 0.008,
-      bevelSegments: 2
-    });
+        /* Diagonal warm studio key light vector (top-right to bottom-left) */
+        vec2 lightDir = normalize(vec2(0.82, 0.56));
+        float keyAlign = max(dot(normalize(p + 1e-5), lightDir), 0.0);
 
-    for (let i = 0; i < bladeCount; i++) {
-      const holder = new THREE.Group();
-      const angle = (i / bladeCount) * Math.PI * 2;
-      holder.rotation.z = angle;
+        /* 1. Living volumetric diagonal light shafts (persists into settled homepage) */
+        float beamAxis = dot(uv, vec2(-lightDir.y, lightDir.x));
+        float beamAlong = dot(uv, lightDir);
+        float ray1 = exp(-pow((beamAxis - 0.06) * 4.2, 2.0)) * smoothstep(-0.8, 0.9, beamAlong);
+        float ray2 = exp(-pow((beamAxis + 0.14) * 7.5, 2.0)) * smoothstep(-0.6, 0.95, beamAlong);
+        float ray3 = exp(-pow((beamAxis - 0.22) * 6.0, 2.0)) * smoothstep(-0.7, 0.85, beamAlong);
+        float shimmer = 0.88 + 0.12 * sin(uTime * 0.7 + beamAxis * 9.0);
+        vec3 warmBeamColor = vec3(0.95, 0.78, 0.54);
+        vec3 studioRoom = vec3(0.028, 0.024, 0.021)
+          + warmBeamColor * (ray1 * 0.16 + ray2 * 0.11 + ray3 * 0.08) * shimmer;
 
-      const pivot = new THREE.Group();
-      pivot.position.set(1.58, 0, i * 0.006);
+        /* 2. Curved optical glass element inside the core */
+        float lensCoreMask = 1.0 - smoothstep(0.18, 0.46, pr);
+        float glassCaustic = pow(max(0.0, 1.0 - abs(pr - 0.21) * 7.5), 2.5) * (0.35 + 0.65 * keyAlign);
+        float anamorphicStreak = exp(-pow((uv.y - uv.x * 0.58) * 14.0, 2.0)) * exp(-pr * 2.2) * uFlare;
+        float arcFlare = exp(-pow((pr - 0.28 - uFlare * 0.08) * 16.0, 2.0)) * pow(keyAlign, 3.0) * (0.4 + uFlare * 1.4);
 
-      const mesh = new THREE.Mesh(bladeGeo, bladeMat);
-      mesh.position.set(-1.55, -0.15, 0);
-      pivot.add(mesh);
-      holder.add(pivot);
-      lensGroup.add(holder);
-      bladePivots.push(pivot);
+        vec3 coreColor = vec3(0.015, 0.014, 0.013);
+        coreColor += vec3(0.85, 0.64, 0.38) * glassCaustic * (1.0 - uOpen * 0.85);
+        coreColor += vec3(1.0, 0.88, 0.70) * (anamorphicStreak + arcFlare) * (1.0 - uSettle * 0.75);
+        coreColor = mix(coreColor, studioRoom, uSettle);
+
+        /* 3. 9 overlapping mechanical iris blades */
+        float bladeCount = 9.0;
+        float sector = (2.0 * PI) / bladeCount;
+        float twist = 0.42 + uOpen * 0.68;
+        float bladeAngle = pa + twist;
+        float id = floor(bladeAngle / sector);
+        float localA = mod(bladeAngle, sector) - sector * 0.5;
+
+        /* Inner aperture radius expands from 0.16 to 0.78 as blades retract */
+        float innerRadius = mix(0.155, 0.78, uOpen);
+        float bladeEdge = innerRadius / max(cos(localA * 0.92), 0.25);
+        float inIris = smoothstep(bladeEdge - 0.005, bladeEdge + 0.005, pr) * (1.0 - smoothstep(0.45, 0.475, pr));
+
+        /* Seam shadow & bright metallic bevel between overlapping blades */
+        float seamDist = abs(localA - sector * 0.5);
+        float seamShadow = smoothstep(0.0, 0.045, seamDist);
+        float bevelHighlight = exp(-pow((pr - bladeEdge - 0.006) * 140.0, 2.0)) * (0.35 + 0.65 * keyAlign);
+
+        float grain = brushedGrain(p, id * 0.7 + 0.4);
+        vec3 titanium = vec3(0.085, 0.088, 0.094) * (0.78 + 0.42 * grain);
+        titanium += vec3(0.62, 0.52, 0.38) * pow(keyAlign, 2.2) * 0.32;
+        titanium *= (0.45 + 0.55 * seamShadow);
+        titanium += vec3(0.95, 0.84, 0.68) * bevelHighlight * 0.65;
+
+        /* 4. Warm copper-bronze inner ring & machined outer lens barrel */
+        float copperRing = exp(-pow((pr - 0.468) * 110.0, 2.0));
+        vec3 copperColor = vec3(0.68, 0.46, 0.26) * (0.5 + 0.9 * pow(keyAlign, 1.6));
+
+        float barrelOuter = smoothstep(0.47, 0.48, pr);
+        float ridges = 0.5 + 0.5 * sin(pr * 230.0);
+        float fineGrooves = 0.5 + 0.5 * sin(pr * 520.0);
+        float barrelGrain = brushedGrain(p, pa);
+        vec3 barrelColor = vec3(0.055, 0.057, 0.062) * (0.75 + 0.35 * barrelGrain);
+        barrelColor += vec3(0.05, 0.048, 0.045) * ridges * smoothstep(0.48, 0.68, pr);
+        barrelColor += vec3(0.025) * fineGrooves * smoothstep(0.55, 0.85, pr);
+        barrelColor += vec3(0.75, 0.62, 0.44) * pow(keyAlign, 2.5) * 0.28 * smoothstep(0.47, 0.75, pr);
+
+        /* Specular rim highlights on barrel steps */
+        float rim1 = exp(-pow((pr - 0.515) * 130.0, 2.0)) * (0.25 + 0.75 * keyAlign);
+        float rim2 = exp(-pow((pr - 0.585) * 110.0, 2.0)) * (0.2 + 0.8 * keyAlign);
+        barrelColor += vec3(0.92, 0.82, 0.68) * (rim1 * 0.45 + rim2 * 0.35);
+
+        /* Composite lens layers */
+        vec3 lensScene = coreColor;
+        lensScene = mix(lensScene, titanium, inIris);
+        lensScene = mix(lensScene, barrelColor, barrelOuter);
+        lensScene += copperColor * copperRing * 0.95;
+
+        /* Volumetric light rays sweeping across the entire lens */
+        lensScene += warmBeamColor * (ray1 * 0.14 + ray2 * 0.09) * shimmer * (1.0 - uSettle * 0.5);
+
+        /* Blend smoothly into the calm settled studio backdrop once inside */
+        vec3 finalCol = mix(lensScene, studioRoom, uSettle);
+
+        /* Cinematic vignette */
+        float vig = 1.0 - smoothstep(0.55, 1.38, r);
+        finalCol *= (0.42 + 0.58 * vig);
+
+        gl_FragColor = vec4(finalCol, 1.0);
+      }
+    `;
+    function compileShader(type, src) {
+      const s = gl.createShader(type);
+      gl.shaderSource(s, src);
+      gl.compileShader(s);
+      return s;
     }
 
-    /* Warm floating dust motes in 3D space */
-    const dustCount = 90;
-    const dustPositions = new Float32Array(dustCount * 3);
-    for (let i = 0; i < dustCount; i++) {
-      dustPositions[i * 3] = (Math.random() - 0.5) * 9;
-      dustPositions[i * 3 + 1] = (Math.random() - 0.5) * 6;
-      dustPositions[i * 3 + 2] = (Math.random() - 0.5) * 5;
-    }
-    const dustGeo = new THREE.BufferGeometry();
-    dustGeo.setAttribute('position', new THREE.BufferAttribute(dustPositions, 3));
-    const dustMat = new THREE.PointsMaterial({
-      color: 0xf7dfc0,
-      size: 0.028,
-      transparent: true,
-      opacity: 0.55
-    });
-    const dustPoints = new THREE.Points(dustGeo, dustMat);
-    scene.add(dustPoints);
+    const prog = gl.createProgram();
+    gl.attachShader(prog, compileShader(gl.VERTEX_SHADER, vsSource));
+    gl.attachShader(prog, compileShader(gl.FRAGMENT_SHADER, fsSource));
+    gl.linkProgram(prog);
+    gl.useProgram(prog);
 
-    /* Master GSAP Choreography */
+    const buf = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+    const aPos = gl.getAttribLocation(prog, 'aPos');
+    gl.enableVertexAttribArray(aPos);
+    gl.vertexAttribPointer(aPos, 2, gl.FLOAT, false, 0, 0);
+
+    const uRes = gl.getUniformLocation(prog, 'uRes');
+    const uTime = gl.getUniformLocation(prog, 'uTime');
+    const uOpen = gl.getUniformLocation(prog, 'uOpen');
+    const uZoom = gl.getUniformLocation(prog, 'uZoom');
+    const uFlare = gl.getUniformLocation(prog, 'uFlare');
+    const uSettle = gl.getUniformLocation(prog, 'uSettle');
+
+    const shaderState = {
+      open: 0.0,
+      zoom: 1.0,
+      flare: 0.0,
+      settle: 0.0
+    };
+
+    function resize() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.floor(window.innerWidth * dpr);
+      canvas.height = Math.floor(window.innerHeight * dpr);
+      gl.viewport(0, 0, canvas.width, canvas.height);
+    }
+    window.addEventListener('resize', resize);
+    resize();
+
+    const wordmark = document.getElementById('heroWordmark');
+    const brandSlot = document.getElementById('brandSlot');
+    const wordSub = document.getElementById('wordSub');
+    const copy = document.getElementById('copy');
     let tl;
-    function buildTimeline() {
+
+    function playIntro() {
       if (tl) tl.kill();
       window.scrollTo(0, 0);
       document.body.classList.add('locked');
+      copy.classList.remove('active');
 
-      const state = { irisOpen: 0.08 };
-      const updateBlades = () => {
-        for (const p of bladePivots) {
-          p.rotation.z = -state.irisOpen * 1.08;
-        }
-      };
-      updateBlades();
+      shaderState.open = 0.0;
+      shaderState.zoom = 1.0;
+      shaderState.flare = 0.0;
+      shaderState.settle = 0.0;
 
-      gsap.set('#brand, #nav', { opacity: 0, y: -8 });
+      gsap.set('#nav', { opacity: 0, y: -8 });
       gsap.set('#idx, #scrollCue, #replayBtn', { opacity: 0 });
-      gsap.set('#copy', { opacity: 0, y: 22 });
-      document.getElementById('copy').classList.remove('active');
-      gsap.set('.word span', { opacity: 0, z: -180, scale: 0.55, filter: 'blur(8px)' });
-      gsap.set('#sub1, #sub2', { opacity: 0, y: 8 });
-      gsap.set(camera.position, { x: 0, y: 0, z: 7.2 });
-      gsap.set(lensGroup.rotation, { x: 0.14, y: -0.18, z: 0 });
-      gsap.set(lensGroup.scale, { x: 1, y: 1, z: 1 });
-      glassMat.opacity = 0.28;
+      gsap.set('#copy', { opacity: 0, y: 24 });
+      gsap.set(wordmark, {
+        left: '50%',
+        top: '50%',
+        xPercent: -50,
+        yPercent: -50,
+        scale: 1
+      });
+      gsap.set('.word-letters span', { opacity: 0, scale: 0.58 });
+      gsap.set(wordSub, { opacity: 0, y: 8 });
+
+      const slotRect = brandSlot.getBoundingClientRect();
+      const lettersRect = wordmark.querySelector('.word-letters').getBoundingClientRect();
+      const targetScale = slotRect.height / lettersRect.height;
 
       tl = gsap.timeline({
         onComplete: () => {
           document.body.classList.remove('locked');
-          document.getElementById('copy').classList.add('active');
+          copy.classList.add('active');
         }
       });
 
-      /* 00s - 02.4s: Macro camera dive + glass refraction sweep */
-      tl.to(camera.position, { z: 4.55, duration: 2.6, ease: 'power3.inOut' }, 0)
-        .to(lensGroup.rotation, { x: 0.02, y: 0.04, z: 0.42, duration: 2.8, ease: 'power2.inOut' }, 0)
-        .to(glassMat, { opacity: 0.52, duration: 0.9, yoyo: true, repeat: 1, ease: 'sine.inOut' }, 1.3)
-        .to('#nav, #idx', { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out' }, 2.0);
+      /* 00s - 02.4s: Macro camera dive + optical glass refraction streak */
+      tl.to(shaderState, { zoom: 1.38, duration: 2.5, ease: 'power3.inOut' }, 0)
+        .to(shaderState, { flare: 1.0, duration: 0.9, yoyo: true, repeat: 1, ease: 'sine.inOut' }, 1.1)
+        .to('#nav, #idx', { opacity: 1, y: 0, duration: 0.85, ease: 'power3.out' }, 1.9);
 
-      /* 02.6s - 05.4s: Mechanical iris blades physically retract open, hollowing center */
-      tl.to(state, { irisOpen: 1, duration: 2.3, ease: 'power3.inOut', onUpdate: updateBlades }, 2.6)
-        .to(lensGroup.rotation, { z: 0.85, duration: 2.4, ease: 'power2.out' }, 2.6)
-        .to(glassMat, { opacity: 0.04, duration: 1.4 }, 2.9);
+      /* 02.3s - 04.6s: Titanium iris blades retract wide open, hollowing the dark center */
+      tl.to(shaderState, { open: 1.0, duration: 2.1, ease: 'power3.inOut' }, 2.3);
 
-      /* 04.2s - 06.8s: LOXOL emerges from inside the hollow dark aperture */
-      tl.to('.gx', { opacity: 1, z: 0, scale: 1, filter: 'blur(0px)', duration: 0.85, ease: 'power4.out' }, 4.2)
-        .to('.gol, .gor', { opacity: 1, z: 0, scale: 1, filter: 'blur(0px)', duration: 0.85, ease: 'power4.out' }, 4.42)
-        .to('.gl, .gr', { opacity: 1, z: 0, scale: 1, filter: 'blur(0px)', duration: 0.85, ease: 'power4.out' }, 4.64);
+      /* 03.4s - 05.0s: LOXOL emerges symmetrically from inside the open aperture */
+      tl.to('.gx', { opacity: 1, scale: 1, duration: 0.75, ease: 'power4.out' }, 3.4)
+        .to('.gol, .gor', { opacity: 1, scale: 1, duration: 0.75, ease: 'power4.out' }, 3.6)
+        .to('.gl, .gr', { opacity: 1, scale: 1, duration: 0.75, ease: 'power4.out' }, 3.8)
+        .to(wordSub, { opacity: 1, y: 0, duration: 0.6, ease: 'power3.out' }, 4.2);
 
-      /* Descriptor morphs from technical optical readout into WEB DEVELOPMENT */
-      tl.to('#sub1', { opacity: 1, y: 0, duration: 0.5, ease: 'power2.out' }, 5.0)
-        .to('#sub1', { opacity: 0, y: -8, filter: 'blur(4px)', duration: 0.45, ease: 'power2.in' }, 5.95)
-        .to('#sub2', { opacity: 1, y: 0, duration: 0.65, ease: 'power3.out' }, 6.25);
-
-      /* 07.4s - 09.2s: Camera flies through the open iris into the calm live landing */
-      tl.to(camera.position, { z: 1.35, duration: 1.6, ease: 'power3.inOut' }, 7.4)
-        .to('.word span', { opacity: 0, y: -26, scale: 0.9, duration: 0.65, stagger: 0.03, ease: 'power2.in' }, 7.4)
-        .to('#sub2', { opacity: 0, duration: 0.5 }, 7.4)
-        .to('#brand', { opacity: 1, y: 0, duration: 0.7, ease: 'power3.out' }, 7.95)
-        .to('#copy', { opacity: 1, y: 0, duration: 0.9, ease: 'power3.out' }, 8.2)
-        .to('#scrollCue, #replayBtn', { opacity: 1, duration: 0.7 }, 8.5);
+      /* 05.6s - 07.2s: LOXOL physically glides & shrinks into top-left header as lens becomes live studio */
+      tl.to(wordSub, { opacity: 0, duration: 0.35, ease: 'power2.in' }, 5.5)
+        .to(wordmark, {
+          left: slotRect.left,
+          top: slotRect.top,
+          xPercent: 0,
+          yPercent: 0,
+          scale: targetScale,
+          duration: 1.15,
+          ease: 'power3.inOut'
+        }, 5.65)
+        .to(shaderState, { zoom: 2.4, settle: 1.0, duration: 1.35, ease: 'power3.inOut' }, 5.65)
+        .to('#copy', { opacity: 1, y: 0, duration: 0.95, ease: 'power3.out' }, 6.1)
+        .to('#scrollCue, #replayBtn', { opacity: 1, duration: 0.7 }, 6.4);
     }
 
-    document.getElementById('replayBtn').addEventListener('click', buildTimeline);
+    function render(now) {
+      gl.uniform2f(uRes, canvas.width, canvas.height);
+      gl.uniform1f(uTime, now * 0.001);
+      gl.uniform1f(uOpen, shaderState.open);
+      gl.uniform1f(uZoom, shaderState.zoom);
+      gl.uniform1f(uFlare, shaderState.flare);
+      gl.uniform1f(uSettle, shaderState.settle);
+      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+      requestAnimationFrame(render);
+    }
 
-    window.addEventListener('resize', () => {
-      camera.aspect = window.innerWidth / window.innerHeight;
-      camera.updateProjectionMatrix();
-      renderer.setSize(window.innerWidth, window.innerHeight);
+    document.getElementById('replayBtn').addEventListener('click', playIntro);
+    window.addEventListener('load', () => {
+      requestAnimationFrame(render);
+      playIntro();
     });
-
-    function animate() {
-      dustPoints.rotation.y += 0.0006;
-      dustPoints.position.y = Math.sin(performance.now() * 0.0004) * 0.12;
-      renderer.render(scene, camera);
-      requestAnimationFrame(animate);
-    }
-
-    animate();
-    buildTimeline();
   </script>
 </body>
 </html>
